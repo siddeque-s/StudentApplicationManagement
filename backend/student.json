@@ -1,0 +1,32 @@
+{
+  "studentDetails": [
+    {
+      "id": "6ad4",
+      "name": "siddeque",
+      "roll": "567dfghj333",
+      "course": "fgnmdfghj33",
+      "Marks": "456433"
+    },
+    {
+      "id": "b974",
+      "name": "dfgh",
+      "roll": "543",
+      "course": "bvcx",
+      "Marks": "543"
+    },
+    {
+      "id": "33fc",
+      "name": "dfgh",
+      "roll": "543",
+      "course": "bvcx",
+      "Marks": "543"
+    },
+    {
+      "id": "53e7",
+      "name": "fghjkl",
+      "roll": "4567",
+      "course": "fghjnmk,./",
+      "Marks": "34567"
+    }
+  ]
+}
