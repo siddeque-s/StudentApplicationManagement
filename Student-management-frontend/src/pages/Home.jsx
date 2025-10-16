@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
+import "./Style.css"
 
 import { deleteData, editData, getdata, postData } from "../services/CommonApi";
 
@@ -67,27 +68,29 @@ const Home = () => {
 
   return (
     <>
-      <div>
-        <div className="addStudentPraent">
-          <input
+      <div className="megaparent">
+        <div className="text-center">
+<div className="addStudentPraent text-center">
+    <h2 className="seeStudentHeading">ADD STUDENT</h2>
+          <input className="form-control mt-3"
             value={named}
             onChange={(e) => settrnamed(e.target.value)}
             placeholder="Enter student name"
             type="text"
           />
-          <input
+          <input className="form-control mt-3"
             value={idd}
             onChange={(e) => settridd(e.target.value)}
             placeholder="Enter Roll Number"
             type="number"
           />
-          <input
+          <input className="form-control mt-3"
             value={couresed}
             onChange={(e) => settrcoursed(e.target.value)}
             placeholder="Enter Course"
             type="text"
           />
-          <input
+          <input className="form-control mt-3"
             value={markd}
             onChange={(e) => settrmarkd(e.target.value)}
             placeholder="Enter Marks"
@@ -98,8 +101,10 @@ const Home = () => {
             <button onClick={addStudent}>ADD Student</button>
           </div>
         </div>
+        </div>
+        
         <div className="seeStudentParemt">
-          <h2 className="seeStudentHeading">Student Details</h2>
+          <h2 className="seeStudentHeading">STUDENT DETAILS</h2>
           {displayData.map((eachData) => (
             <div className="eachStudentParent">
               <h3>Name : {eachData.name}</h3>
@@ -107,69 +112,72 @@ const Home = () => {
               <h3>Course: {eachData.course}</h3>
               <h3>Marks: {eachData.Marks}</h3>
               <div>
-                <button onClick={() => DeleteDataStudent(eachData.id)}>
+                <button className="deletebtn" onClick={() => DeleteDataStudent(eachData.id)}>
                   Delete
                 </button>
-                <button onClick={() => editDisplay(eachData)}>Edit</button>
+                <button className="edittebtn" onClick={() => editDisplay(eachData)}>Edit</button>
               </div>
             </div>
           ))}
         </div>
 
-        <Modal show={show} onHide={handleClose}>
-          <Modal.Header closeButton>
-            <Modal.Title>Modal heading</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <input
-              value={editFullData.name}
-              onChange={(e) =>
-                settreditData({ ...editFullData, name: e.target.value })
-              }
-              className="form-control mt-2"
-              placeholder="Edit Name"
-              type="text"
-            />
+        <Modal show={show} onHide={handleClose} className="megaparentModal">
+  <Modal.Header closeButton className="modalHeader">
+    <Modal.Title className="modalTitle">EDIT STUDENT DETAILS</Modal.Title>
+  </Modal.Header>
 
-            <input
-              value={editFullData.roll}
-              onChange={(e) =>
-                settreditData({ ...editFullData, roll: e.target.value })
-              }
-              className="form-control mt-2"
-              placeholder="Edit ID"
-              type="number"
-            />
+  <Modal.Body className="modalBody">
+    <input
+      value={editFullData.name}
+      onChange={(e) =>
+        settreditData({ ...editFullData, name: e.target.value })
+      }
+      className="modalInput mt-2"
+      placeholder="Edit Name"
+      type="text"
+    />
 
-            <input
-              value={editFullData.course}
-              onChange={(e) =>
-                settreditData({ ...editFullData, course: e.target.value })
-              }
-              className="form-control mt-2"
-              placeholder="Edit Course"
-              type="text"
-            />
+    <input
+      value={editFullData.roll}
+      onChange={(e) =>
+        settreditData({ ...editFullData, roll: e.target.value })
+      }
+      className="modalInput mt-2"
+      placeholder="Edit ID"
+      type="number"
+    />
 
-            <input
-              value={editFullData.Marks}
-              onChange={(e) =>
-                settreditData({ ...editFullData, Marks: e.target.value })
-              }
-              className="form-control mt-2"
-              placeholder="Edit Marks"
-              type="number"
-            />
-          </Modal.Body>
-          <Modal.Footer>
-            <Button variant="secondary" onClick={handleClose}>
-              Close
-            </Button>
-            <Button variant="primary" onClick={updateserver}>
-              Save Changes
-            </Button>
-          </Modal.Footer>
-        </Modal>
+    <input
+      value={editFullData.course}
+      onChange={(e) =>
+        settreditData({ ...editFullData, course: e.target.value })
+      }
+      className="modalInput mt-2"
+      placeholder="Edit Course"
+      type="text"
+    />
+
+    <input
+      value={editFullData.Marks}
+      onChange={(e) =>
+        settreditData({ ...editFullData, Marks: e.target.value })
+      }
+      className="modalInput mt-2"
+      placeholder="Edit Marks"
+      type="number"
+    />
+  </Modal.Body>
+
+  <Modal.Footer className="modalFooter">
+    <Button variant="secondary" className="modalBtnClose" onClick={handleClose}>
+      Close
+    </Button>
+    <Button variant="primary" className="modalBtnSave" onClick={updateserver}>
+      Save Changes
+    </Button>
+  </Modal.Footer>
+</Modal>
+
       </div>
     </>
   );
